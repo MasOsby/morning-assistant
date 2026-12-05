@@ -11,40 +11,6 @@ from datetime import date
 
 logger = logging.getLogger(__name__)
 
-def ask_ai(prompt):
-    payload ={
-    "model": MODEL,
-    "messages":[
-{
-    "role": "system",
-    "content": (
-    "You are a task prioritization assistant. "
-    "Rank tasks based on urgency and importance. "
-    "Only use the supplied task indices. "
-    "Provide one actionable productivity tip. "
-    "Never invent tasks or deadlines."
-)
-}
-    ,{
-    "role":"user", "content": prompt
-    }
-    ],
-    "stream":False,
-    "think":False,
-    "format":BREIFING_SCHEMA
-    }
-
-    logger.info(f"Requesting AI response from {MODEL}")
-
-    response = requests.post(OLLAMA_URL, json=payload, timeout=180)
-    response.raise_for_status()
-    data = response.json()["message"]["content"]
-    result = json.loads(data)
-    logger.info("AI response received and parsed")
-    logger.debug(f"AI result: {result}")
-
-    return result
-
 
 def build_briefing():
     tasks = get_tasks()

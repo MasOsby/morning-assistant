@@ -1,0 +1,14 @@
+[
+    {
+        "name": "Complete project documentation",
+        "due": "2027-01-15",
+        "priority": "high",
+        "completed": false
+    },
+    {
+        "name": "Review upcoming assignments",
+        "due": "2027-01-20",
+        "priority": "medium",
+        "completed": false
+    }
+]
